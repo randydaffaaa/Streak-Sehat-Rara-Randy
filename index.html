@@ -242,8 +242,25 @@ button,input{font:inherit;color:inherit}
 .day .n{line-height:1;font-variant-numeric:tabular-nums}
 .day.today{border-color:var(--pink);border-width:3.5px}
 .day.sel{background:var(--card);box-shadow:3px 3px 0 var(--shadow);transform:translate(-1px,-1px)}
-.day.both{background:var(--sun);color:var(--on)}
-.day .star{position:absolute;top:3px;right:3px;width:16px;height:16px;stroke:var(--on);stroke-width:2;stroke-linejoin:round}
+.day.both{
+  color:#3A2A00;border-color:#B8860B;overflow:hidden;
+  background:linear-gradient(135deg,#FFE27A 0%,#FFC531 35%,#FFF3B0 50%,#F5B301 65%,#FFD95A 100%);
+  background-size:250% 250%;
+  animation:gold 3.5s ease-in-out infinite,glow 2.4s ease-in-out infinite;
+}
+.day.both::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.8) 50%,transparent 65%);
+  background-size:250% 100%;animation:shine 2.8s ease-in-out infinite;
+}
+.day.both::before{
+  content:"\2726";position:absolute;top:2px;right:5px;font-size:15px;line-height:1;color:#fff;
+  text-shadow:0 0 6px #fff,0 0 12px #FFC531;animation:twinkle 1.8s ease-in-out infinite;
+}
+@keyframes gold{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 2px #FFE9A0,0 0 10px 2px rgba(255,196,40,.55)}50%{box-shadow:0 0 0 2px #FFF6CC,0 0 22px 7px rgba(255,196,40,.9)}}
+@keyframes shine{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+@keyframes twinkle{0%,100%{opacity:.55;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}.day .star{position:absolute;top:3px;right:3px;width:16px;height:16px;stroke:var(--on);stroke-width:2;stroke-linejoin:round}
 .day .star.solo{fill:var(--sun)}
 .day .star.pair{fill:#fff}
 .rows{display:grid;gap:3px}
@@ -625,8 +642,7 @@ button,input{font:inherit;color:inherit}
       if(pa&&pb) btn.classList.add('both');
       if(k>tk) btn.disabled = true;
       var n = document.createElement('span'); n.className='n'; n.textContent=d; btn.appendChild(n);
-      if(pa&&pb) btn.insertAdjacentHTML('beforeend', STAR('pair'));
-      else if(pa||pb) btn.insertAdjacentHTML('beforeend', STAR('solo'));
+      if(pa!==pb) btn.insertAdjacentHTML('beforeend', STAR('solo'));
       var rows = document.createElement('span'); rows.className='rows';
       rows.appendChild(dotsEl(a,k,'me')); rows.appendChild(dotsEl(b,k,'pt'));
       btn.appendChild(rows);
@@ -637,7 +653,7 @@ button,input{font:inherit;color:inherit}
     if(focusKey){ var el = box.querySelector('[data-key="'+focusKey+'"]'); if(el) el.focus({preventScroll:true}); }
     $('#lMe').textContent = cm; $('#lMate').textContent = cp; $('#lBoth').textContent = cb;
     $('#lMateName').textContent = nameOf(b);
-    $('#calNote').textContent = 'Titik bulat adalah centanganmu, titik kotak milik '+nameOf(b)+'. Tanggal kuning berarti kalian berdua sempurna, bintang kuning berarti satu orang sempurna.';
+    $('#calNote').textContent = 'Titik bulat adalah centanganmu, titik kotak milik '+nameOf(b)+'. Tanggal emas berkilau berarti kalian berdua sempurna, bintang kuning berarti satu orang sempurna.';
     var tp = parse(tk);
     $('#todayBtn').hidden = (view.y===tp[0] && view.m===tp[1]-1 && sel===tk);
   }
